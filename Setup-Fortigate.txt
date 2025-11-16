@@ -1,0 +1,40 @@
+Setup Fortigate + Management Cloud(Network)
+auth forti cli dan gui. 
+admin
+123
+
+FGVMEVDGXX063L1A
+
+Register FortiClient
+
+Fortigate
+==============================
+dhcp:
+show system interface
+get system interface physical port1
+FortiGate-VM64-KVM # get system interface physical port1
+== [onboard]
+        ==[port1]
+                mode: dhcp
+                ip: 192.168.201.132 255.255.255.0
+                ipv6: ::/0
+                status: up
+                speed: 10000Mbps (Duplex: full)
+                FEC: none
+                FEC_cap: none
+
+FortiGate-VM64-KVM #
+
+
+static:
+config system interface
+edit port1
+set mode static
+set ip 192.168.1.1 255.255.255.0
+set allowaccess ping https ssh http fgfm telnet
+end
+
+
+
+Akses GUI
+192.168.201.132
